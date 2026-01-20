@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="A magical birthday journey for Jassi - celebrating an amazing sister">
+  <title>Happy Birthday Jassi! 💖✨</title>
+  
+  <style>
+    /* ============================================
+       BASE STYLES & RESET
+    ============================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    /* ============================================
+       CSS CUSTOM PROPERTIES
+    ============================================ */
+    :root {
+      --primary: #667eea;
+      --secondary: #764ba2;
+      --accent: #f093fb;
+      --pink: #f5576c;
+      --text: #2c3e50;
+      --text-light: #ecf0f1;
+      
+      --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --pink-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --card-bg: rgba(255, 255, 255, 0.15);
+      --glass-border: rgba(255, 255, 255, 0.3);
+      
+      --shadow-sm: 0 5px 20px rgba(102, 126, 234, 0.3);
+      --shadow-md: 0 10px 30px rgba(102, 126, 234, 0.4);
+      --shadow-lg: 0 10px 50px rgba(102, 126, 234, 0.5);
+      
+      --transition-fast: 0.15s;
+      --transition-normal: 0.3s;
+      --transition-slow: 0.5s;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* ============================================
+       ANIMATED BACKGROUND
+    ============================================ */
+    .gradient-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.3;
+      background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* ============================================
+       PARTICLE SYSTEM
+    ============================================ */
+    .particle-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .background-particle {
+      position: absolute;
+      animation: floatUp 20s linear infinite;
+      will-change: transform;
+      font-size: 20px;
+    }
+    
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0.3;
+      }
+      50% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    /* ============================================
+       CONTROL PANEL
+    ============================================ */
+    .control-panel {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 100;
+    }
+    
+    .control-btn {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--glass-border);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 24px;
+      cursor: pointer;
+      transition: all var(--transition-normal) ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .control-btn:hover {
+      transform: scale(1.1);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+    
+    /* ============================================
+       PROGRESS INDICATOR
+    ============================================ */
+    .progress-indicator {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: var(--pink-gradient);
+      z-index: 100;
+      transition: width 0.3s ease;
+      box-shadow: 0 0 10px rgba(245, 87, 108, 0.5);
+    }
+    
+    /* ============================================
+       MAIN CONTAINER
+    ============================================ */
+    .container {
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    /* ============================================
+       SCREEN SYSTEM
+    ============================================ */
+    .screen {
+      display: none;
+      opacity: 0;
+      width: 100%;
+      text-align: center;
+    }
+    
+    .screen.active {
+      display: block;
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* ============================================
+       REUSABLE COMPONENTS
+    ============================================ */
+    .glow-circle {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 30px;
+      background: var(--bg-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: softPulse 2s ease-in-out infinite;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+    
+    .glow-circle::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: var(--bg-gradient);
+      filter: blur(20px);
+      opacity: 0.5;
+      z-index: -1;
+      animation: rotate 10s linear infinite;
+    }
+    
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes softPulse {
+      0%, 100% {
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: var(--shadow-lg);
+        transform: scale(1.05);
+      }
+    }
+    
+    .emoji-large {
+      font-size: 80px;
+      animation: breathe 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+    }
+    
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 3s ease infinite;
+      font-size: 28px;
+      font-weight: 700;
+      margin: 20px 0;
+      line-height: 1.3;
+    }
+    
+    .subtext {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 15px 0 30px;
+      line-height: 1.6;
+    }
+    
+    .btn {
+      background: var(--pink-gradient);
+      border: none;
+      color: white;
+      padding: 16px 40px;
+      font-size: 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 10px;
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: all var(--transition-normal) ease;
+      min-width: 200px;
+      font-family: inherit;
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .btn:active::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 2px solid var(--glass-border);
+      border-radius: 15px;
+      padding: 20px;
+      transition: all var(--transition-normal) ease;
+    }
+    
+    /* ============================================
+       AUTHENTICATION SCREEN
+    ============================================ */
+    .lock-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: lockPulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes lockPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.5));
+      }
+      50% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 40px rgba(102, 126, 234, 0.8));
+      }
+    }
+    
+    .scan-box {
+      width: 200px;
+      height: 200px;
+      margin: 40px auto;
+      border: 3px solid var(--glass-border);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .scan-line {
+      position: absolute;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #f093fb, transparent);
+      top: 0;
+      opacity: 0;
+      box-shadow: 0 0 10px #f093fb;
+    }
+    
+    .scan-box.scanning .scan-line {
+      opacity: 1;
+      animation: scanning 1.5s linear infinite;
+    }
+    
+    @keyframes scanning {
+      0% { top: 0; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+    
+    .fingerprint {
+      font-size: 80px;
+      opacity: 0.4;
+      transition: all var(--transition-normal) ease;
+    }
+    
+    .scan-box.scanning .fingerprint {
+      opacity: 1;
+      animation: fingerGlow 1s ease-in-out infinite;
+    }
+    
+    @keyframes fingerGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 10px #f093fb);
+      }
+      50% {
+        filter: drop-shadow(0 0 30px #f093fb);
+      }
+    }
+    
+    .scan-status {
+      font-size: 16px;
+      margin: 20px 0;
+      min-height: 24px;
+      font-weight: 600;
+      transition: all var(--transition-normal) ease;
+    }
+    
+    /* ============================================
+       COUNTDOWN
+    ============================================ */
+    .countdown {
+      font-size: clamp(5rem, 20vw, 10rem);
+      font-weight: 900;
+      color: white;
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.7);
+      animation: pulse 1s ease-in-out;
+      line-height: 1;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    /* ============================================
+       STATS DASHBOARD
+    ============================================ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin: 30px 0;
+    }
+    
+    .stat-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 2px solid var(--glass-border);
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+    
+    .stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      margin: 10px 0;
+    }
+    
+    .stat-label {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.4;
+    }
+    
+    /* ============================================
+       TRIVIA GAME
+    ============================================ */
+    .trivia-container {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .question-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 2px solid var(--glass-border);
+      border-radius: 15px;
+      padding: 30px;
+      margin: 20px 0;
+    }
+    
+    .question {
+      font-size: 20px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      color: white;
+    }
+    
+    .answers {
+      display: grid;
+      gap: 15px;
+    }
+    
+    .answer-btn {
+      padding: 15px;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid var(--glass-border);
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      transition: all var(--transition-normal) ease;
+      text-align: left;
+    }
+    
+    .answer-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateX(10px);
+    }
+    
+    .answer-btn.correct {
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+      border-color: #43e97b;
+      animation: correctPulse 0.5s ease-out;
+    }
+    
+    .answer-btn.wrong {
+      background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+      border-color: #ff6b6b;
+      animation: shake 0.5s ease-out;
+    }
+    
+    @keyframes correctPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+    
+    .score-display {
+      font-size: 20px;
+      margin: 20px 0;
+      font-weight: 700;
+      color: white;
+    }
+    
+    /* ============================================
+       TIMELINE
+    ============================================ */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 30px auto;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: translateX(-50%);
+    }
+    
+    .timeline-item {
+      position: relative;
+      margin: 40px 0;
+      opacity: 0;
+      animation: timelineFadeIn 0.6s ease-out forwards;
+    }
+    
+    .timeline-item:nth-child(odd) {
+      padding-right: 50%;
+      text-align: right;
+    }
+    
+    .timeline-item:nth-child(even) {
+      padding-left: 50%;
+      text-align: left;
+    }
+    
+    @keyframes timelineFadeIn {
+      to { opacity: 1; }
+    }
+    
+    .timeline-content {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 2px solid var(--glass-border);
+      border-radius: 15px;
+      padding: 20px;
+      position: relative;
+    }
+    
+    .timeline-year {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    
+    .timeline-dot {
+      position: absolute;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      background: var(--pink-gradient);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(245, 87, 108, 0.7);
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-dot {
+      right: -10px;
+    }
+    
+    .timeline-item:nth-child(even) .timeline-dot {
+      left: -10px;
+    }
+    
+    /* ============================================
+       GIFT BOXES
+    ============================================ */
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+      max-width: 600px;
+    }
+    
+    .gift-box {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 2px solid var(--glass-border);
+      border-radius: 15px;
+      padding: 30px 15px;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      position: relative;
+      overflow: hidden;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .gift-box:hover {
+      transform: translateY(-10px) rotate(5deg);
+      box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
+    }
+    
+    .gift-box.opened {
+      animation: giftOpen 0.6s ease-out forwards;
+    }
+    
+    @keyframes giftOpen {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.2) rotate(360deg); }
+      100% { transform: scale(1) rotate(720deg); }
+    }
+    
+    .gift-icon {
+      font-size: 60px;
+      margin-bottom: 15px;
+    }
+    
+    .gift-message {
+      display: none;
+      font-size: 14px;
+      line-height: 1.6;
+      animation: fadeInUp 0.5s ease-out;
+    }
+    
+    .gift-box.opened .gift-icon {
+      display: none;
+    }
+    
+    .gift-box.opened .gift-message {
+      display: block;
+    }
+    
+    /* ============================================
+       REVEAL CARD (REPLACEMENT FOR SCRATCH CARD)
+    ============================================ */
+    .reveal-container {
+      margin: 30px auto;
+      max-width: 380px;
+    }
+    
+    .reveal-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 2px solid var(--glass-border);
+      border-radius: 15px;
+      padding: 30px 25px;
+      position: relative;
+      overflow: hidden;
+      min-height: 300px;
+      transition: all 0.5s ease;
+    }
+    
+    .reveal-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--pink-gradient);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      cursor: pointer;
+      z-index: 2;
+    }
+    
+    .reveal-overlay.hidden {
+      opacity: 0;
+      transform: scale(0);
+      pointer-events: none;
+    }
+    
+    .reveal-icon {
+      font-size: 60px;
+      margin-bottom: 15px;
+      animation: breathe 2s ease-in-out infinite;
+    }
+    
+    .reveal-hint {
+      font-size: 18px;
+      font-weight: 600;
+      color: white;
+      text-align: center;
+    }
+    
+    .reveal-content {
+      opacity: 0;
+      transition: opacity 0.5s ease 0.3s;
+    }
+    
+    .reveal-card.revealed .reveal-content {
+      opacity: 1;
+    }
+    
+    .reveal-message {
+      font-size: 15px;
+      font-weight: 600;
+      color: white;
+      text-align: left;
+      line-height: 1.8;
+    }
+    
+    .reveal-message strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+    
+    /* ============================================
+       ACCORDION CARDS (REPLACEMENT FOR ENVELOPES)
+    ============================================ */
+    .accordion-container {
+      max-width: 500px;
+      margin: 30px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .accordion-item {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 2px solid var(--glass-border);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .accordion-header {
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    
+    .accordion-header:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .accordion-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .accordion-icon {
+      font-size: 24px;
+      transition: transform 0.3s ease;
+    }
+    
+    .accordion-item.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+    
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    
+    .accordion-item.active .accordion-body {
+      max-height: 500px;
+      padding: 0 20px 20px 20px;
+    }
+    
+    .accordion-content {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.95);
+    }
+    
+    /* ============================================
+       COMPLIMENT GENERATOR
+    ============================================ */
+    .compliment-display {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 2px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 40px 30px;
+      margin: 30px 0;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .compliment-text {
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-weight: 700;
+      text-align: center;
+      animation: complimentFade 0.5s ease-out;
+      color: white;
+    }
+    
+    @keyframes complimentFade {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    /* ============================================
+       TIME CAPSULE
+    ============================================ */
+    .time-capsule {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 3px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 30px;
+      margin: 30px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .time-capsule.locked .capsule-content {
+      filter: blur(15px);
+      user-select: none;
+      pointer-events: none;
+    }
+    
+    .time-capsule.locked::after {
+      content: '🔒 Unlocks Next Birthday';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      z-index: 10;
+      background: var(--pink-gradient);
+      padding: 15px 30px;
+      border-radius: 50px;
+      box-shadow: var(--shadow-lg);
+      animation: lockPulse 2s ease-in-out infinite;
+    }
+    
+    .capsule-message {
+      font-size: 16px;
+      line-height: 1.8;
+      margin: 15px 0;
+      color: white;
+    }
+    
+    /* ============================================
+       CONFETTI CANVAS
+    ============================================ */
+    .confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    
+    /* ============================================
+       SPARKLE EFFECT
+    ============================================ */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 20px;
+      animation: sparkleFloat 2.5s ease-out forwards;
+    }
+    
+    @keyframes sparkleFloat {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(0deg) scale(0);
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) rotate(var(--rotation)) scale(1.5);
+      }
+    }
+    
+    /* ============================================
+       RESPONSIVE DESIGN
+    ============================================ */
+    @media (max-width: 768px) {
+      .timeline::before {
+        left: 20px;
+      }
+      
+      .timeline-item:nth-child(odd),
+      .timeline-item:nth-child(even) {
+        padding-left: 60px;
+        padding-right: 0;
+        text-align: left;
+      }
+      
+      .timeline-item:nth-child(odd) .timeline-dot,
+      .timeline-item:nth-child(even) .timeline-dot {
+        left: 10px;
+        right: auto;
+      }
+      
+      .gifts-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .reveal-container {
+        max-width: 340px;
+      }
+      
+      .reveal-message {
+        font-size: 14px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .container {
+        padding: 15px;
+      }
+      
+      .btn {
+        min-width: 180px;
+        padding: 14px 35px;
+      }
+      
+      .glow-circle {
+        width: 120px;
+        height: 120px;
+      }
+      
+      .emoji-large {
+        font-size: 60px;
+      }
+      
+      .reveal-message {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated gradient background -->
+  <div class="gradient-bg"></div>
+  
+  <!-- Background particles container -->
+  <div class="particle-container" id="particleContainer"></div>
+  
+  <!-- Confetti canvas -->
+  <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+  
+  <!-- Progress indicator -->
+  <div class="progress-indicator" id="progressIndicator"></div>
+  
+  <!-- Control panel -->
+  <div class="control-panel">
+    <button class="control-btn" id="musicToggle" aria-label="Toggle music">
+      <span>🔇</span>
+    </button>
+    <button class="control-btn" id="themeToggle" aria-label="Toggle theme">
+      <span>🌙</span>
+    </button>
+  </div>
+  
+  <div class="container">
+    <!-- ============================================
+         SCREEN: AUTHENTICATION
+         ============================================ -->
+    <div class="screen active" id="authScreen">
+      <div class="lock-icon">🔐</div>
+      <h1 class="gradient-text">Sister Verification System</h1>
+      <p class="subtext">Advanced sibling detection protocol active</p>
+      
+      <div class="scan-box" id="scanBox">
+        <div class="scan-line"></div>
+        <div class="fingerprint">👧</div>
+      </div>
+      
+      <p class="scan-status" id="scanStatus">Initializing scan...</p>
+      
+      <button class="btn" id="authBtn">Begin Scan 🔍</button>
+    </div>
+
+    <!-- ============================================
+         SCREEN 1: VERIFICATION COMPLETE
+         ============================================ -->
+    <div class="screen" id="screen1">
+      <div class="glow-circle">
+        <span class="emoji-large">✅</span>
+      </div>
+      <h1 class="gradient-text">Identity Confirmed!</h1>
+      <h2 style="font-size: 24px; color: var(--accent); margin: 20px 0;">100% Verified: BEST SISTER 🌟</h2>
+      <p class="subtext">
+        Analyzing data... Yep, it's official. You're stuck with the "Awesome Sister" title forever!
+      </p>
+      <button class="btn" id="btn-screen1">Accept Award →</button>
+    </div>
+
+    <!-- ============================================
+         SCREEN 2: COUNTDOWN
+         ============================================ -->
+    <div class="screen" id="screen2">
+      <h1 class="gradient-text">Get Ready Jassi...</h1>
+      <div class="countdown" id="countdown">3</div>
+      <p class="subtext" style="font-size: 20px;">Something special is coming your way! 🎈</p>
+    </div>
+
+    <!-- ============================================
+         SCREEN 3: HAPPY BIRTHDAY
+         ============================================ -->
+    <div class="screen" id="screen3">
+      <div class="emoji-large">🎂</div>
+      <h1 class="gradient-text">HAPPY BIRTHDAY JASSI! 🎉</h1>
+      <p style="font-size: 20px; font-weight: 700; color: var(--accent); margin: 20px 0;">
+        Congratulations on surviving another year with me as your sibling! 😄
+      </p>
+      <p class="subtext">
+        Aaj ka din sirf tumhara hai! I know we fight like crazy sometimes, but honestly? 
+        I wouldn't trade you for anyone else. Well... maybe on Mondays. Just kidding! 😂
+      </p>
+      <button class="btn" id="btn-screen3">Let's Celebrate! →</button>
+    </div>
+
+    <!-- ============================================
+         SCREEN 4: SISTER STATS
+         ============================================ -->
+    <div class="screen" id="screen4">
+      <h1 class="gradient-text">📊 Sister Stats: Year in Review</h1>
+      <p class="subtext">Because every awesome sister deserves data-driven appreciation!</p>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Times You Made Me Laugh</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">365</div>
+          <div class="stat-label">Days of Being Amazing</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Sister Awesomeness Level</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">🔥</div>
+          <div class="stat-label">Vibe Rating</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1000+</div>
+          <div class="stat-label">Shared Memories</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Being the Best Sister</div>
+        </div>
+      </div>
+
+      <button class="btn" id="btn-screen4">Continue Journey →</button>
+    </div>
+
+    <!-- ============================================
+         SCREEN 5: TRIVIA GAME
+         ============================================ -->
+    <div class="screen" id="screen5">
+      <h1 class="gradient-text">🎮 Sister Trivia Challenge!</h1>
+      <p class="subtext">Let's see how well you remember our crazy journey together...</p>
+      
+      <div class="trivia-container">
+        <div class="question-card" id="triviaCard">
+          <div class="question" id="triviaQuestion">Loading question...</div>
+          <div class="answers" id="triviaAnswers"></div>
+        </div>
+        <div class="score-display">
+          Score: <span id="triviaScore">0</span>/<span id="triviaTotal">5</span>
+        </div>
+      </div>
+
+      <button class="btn" id="triviaNextBtn" style="display: none;">
+        Next Question →
+      </button>
+      <button class="btn" id="triviaFinishBtn" style="display: none;">
+        Continue Celebration →
+      </button>
+    </div>
+
+    <!-- ============================================
+         SCREEN 6: MEMORY TIMELINE
+         ============================================ -->
+    <div class="screen" id="screen6">
+      <h1 class="gradient-text">📖 Our Story Through the Years</h1>
+      <p class="subtext">A journey through time... aka all the times I've annoyed you (and vice versa) 😊</p>
+      
+      <div class="timeline">
+        <div class="timeline-item" style="animation-delay: 0.2s;">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">Childhood</div>
+            <p>Remember when we used to fight over the TV remote? Good times! You always won because you'd tell Mom on me. Classic sister move! 📺</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item" style="animation-delay: 0.4s;">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">Growing Up</div>
+            <p>Those days when we'd stay up late talking about everything and nothing. Sometimes we'd laugh so hard Mom would tell us to sleep! 🌙</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item" style="animation-delay: 0.6s;">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">Teen Years</div>
+            <p>The era of "borrowed" clothes without asking and epic arguments followed by ice cream peace treaties. Wouldn't change a thing! 👗</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item" style="animation-delay: 0.8s;">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">Recent Times</div>
+            <p>From rivals to best friends. We've come a long way! You've always had my back, even when I probably didn't deserve it. Thank you! 💕</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item" style="animation-delay: 1s;">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">Today</div>
+            <p>Here we are! You're another year older, wiser, and somehow still putting up with me. That deserves an award! 🏆</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn" id="btn-screen6" style="margin-top: 30px;">
+        Open Your Gifts →
+      </button>
+    </div>
+
+    <!-- ============================================
+         SCREEN 7: VIRTUAL GIFTS
+         ============================================ -->
+    <div class="screen" id="screen7">
+      <h1 class="gradient-text">🎁 Your Birthday Gift Collection</h1>
+      <p class="subtext">Click each gift to reveal a special message just for you!</p>
+      
+      <div class="gifts-grid">
+        <div class="gift-box" onclick="openGift(this, 0)">
+          <div class="gift-icon">🎁</div>
+          <div class="gift-message">
+            <strong>Gift of Laughter</strong><br>
+            May your days be filled with belly laughs and happy tears! You deserve all the joy! 😂✨
+          </div>
+        </div>
+        
+        <div class="gift-box" onclick="openGift(this, 1)">
+          <div class="gift-icon">💝</div>
+          <div class="gift-message">
+            <strong>Gift of Love</strong><br>
+            Unconditional sisterly love that survives every argument and bad hair day! Forever! 💕
+          </div>
+        </div>
+        
+        <div class="gift-box" onclick="openGift(this, 2)">
+          <div class="gift-icon">🌟</div>
+          <div class="gift-message">
+            <strong>Gift of Dreams</strong><br>
+            May all your dreams come true this year! You've got this, superstar! 🚀
+          </div>
+        </div>
+        
+        <div class="gift-box" onclick="openGift(this, 3)">
+          <div class="gift-icon">🎪</div>
+          <div class="gift-message">
+            <strong>Gift of Adventures</strong><br>
+            Here's to new experiences, wild memories, and epic stories to tell! 🗺️
+          </div>
+        </div>
+        
+        <div class="gift-box" onclick="openGift(this, 4)">
+          <div class="gift-icon">🏆</div>
+          <div class="gift-message">
+            <strong>Gift of Success</strong><br>
+            You're going to achieve amazing things! I believe in you 100%! 💪
+          </div>
+        </div>
+        
+        <div class="gift-box" onclick="openGift(this, 5)">
+          <div class="gift-icon">🌈</div>
+          <div class="gift-message">
+            <strong>Gift of Happiness</strong><br>
+            Endless smiles, positive vibes, and beautiful moments ahead! ☀️
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 14px; opacity: 0.8;">
+        <span id="giftsOpened">0</span>/6 gifts opened
+      </p>
+
+      <button class="btn" id="giftsCompleteBtn" style="display: none;">
+        Continue to Next Surprise →
+      </button>
+    </div>
+
+    <!-- ============================================
+         SCREEN 8: REVEAL CARD (NEW - REPLACES SCRATCH CARD)
+         ============================================ -->
+    <div class="screen" id="screen8">
+      <h1 class="gradient-text">💌 Heartfelt Message</h1>
+      <p class="subtext">Click the card to reveal a special message...</p>
+      
+      <div class="reveal-container">
+        <div class="reveal-card" id="revealCard">
+          <div class="reveal-overlay" id="revealOverlay">
+            <div class="reveal-icon">💖</div>
+            <div class="reveal-hint">Tap to Reveal Message</div>
+          </div>
+          
+          <div class="reveal-content">
+            <p class="reveal-message">
+              <strong>Dear Jassi,</strong><br><br>
+              I know I don't say this often enough (because, you know, sibling code), but you're genuinely one of the best people I know.<br><br>
+              Your kindness, your strength, your ability to make everyone around you smile – it's truly special.<br><br>
+              Thank you for being patient with me, for forgiving my mistakes, and for always being there even when we drive each other crazy.<br><br>
+              You make life better just by being you.<br><br>
+              <strong>Love you always! ❤️</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn" id="btn-screen8" style="margin-top: 20px;">
+        Continue Journey →
+      </button>
+    </div>
+
+    <!-- ============================================
+         SCREEN 9: ACCORDION CARDS (NEW - REPLACES ENVELOPES)
+         ============================================ -->
+    <div class="screen" id="screen9">
+      <h1 class="gradient-text">💌 Letters From My Heart</h1>
+      <p class="subtext">Click each letter to read what's inside...</p>
+      
+      <div class="accordion-container">
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title">
+              <span>💖</span>
+              <span>Why You're Amazing</span>
+            </div>
+            <div class="accordion-icon">▼</div>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              Your smile lights up every room. Your laugh is contagious. 
+              Your heart is pure gold. Never forget how special you are!
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title">
+              <span>🙏</span>
+              <span>Thank You For...</span>
+            </div>
+            <div class="accordion-icon">▼</div>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              Always listening, even when I repeat the same story three times. 
+              Being my partner in crime, my voice of reason, and my best friend.
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title">
+              <span>🌟</span>
+              <span>My Wishes For You</span>
+            </div>
+            <div class="accordion-icon">▼</div>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              May this year bring you everything you've been hoping for. 
+              Success in all you do, health, happiness, and endless adventures!
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title">
+              <span>🤝</span>
+              <span>Sister Promise</span>
+            </div>
+            <div class="accordion-icon">▼</div>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              I promise to always have your back, to celebrate your wins, 
+              and to be there for you no matter what. That's what sisters do!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn" id="btn-screen9" style="margin-top: 30px;">
+        More Surprises Ahead →
+      </button>
+    </div>
+
+    <!-- ============================================
+         SCREEN 10: COMPLIMENT GENERATOR
+         ============================================ -->
+    <div class="screen" id="screen10">
+      <h1 class="gradient-text">✨ Amazing Things About You</h1>
+      <p class="subtext">Because you need to hear how awesome you are!</p>
+      
+      <div class="compliment-display">
+        <p class="compliment-text" id="complimentText">
+          You're absolutely incredible!
+        </p>
+      </div>
+
+      <button class="btn" id="generateBtn" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+        Tell Me More! 😊
+      </button>
+
+      <p style="margin-top: 20px; font-size: 14px; opacity: 0.8;">
+        <span id="complimentCount">0</span> compliments generated
+      </p>
+
+      <button class="btn" id="btn-screen10" style="margin-top: 20px;">
+        Continue Adventure →
+      </button>
+    </div>
+
+    <!-- ============================================
+         SCREEN 11: TIME CAPSULE
+         ============================================ -->
+    <div class="screen" id="screen11">
+      <div class="glow-circle" style="width: 100px; height: 100px;">
+        <span class="emoji-large" style="font-size: 50px;">⏰</span>
+      </div>
+      
+      <h1 class="gradient-text">Time Capsule: Next Year</h1>
+      <p class="subtext">A special message waiting for your next birthday...</p>
+      
+      <div class="time-capsule locked">
+        <div class="capsule-content">
+          <h2 style="color: white; margin-bottom: 15px;">Future Jassi,</h2>
+          <p class="capsule-message">
+            Hey there! It's been a whole year since you read this website. 
+            I hope this past year has been absolutely amazing for you. 
+            I hope you've achieved your dreams, had incredible adventures, 
+            and created beautiful memories.
+          </p>
+          <p class="capsule-message">
+            You're another year older, another year wiser, and (let's be honest) 
+            another year of me being the best sibling ever! 😄
+          </p>
+          <p class="capsule-message">
+            Whatever happened this year – the highs, the lows, the unexpected twists – 
+            I hope you know that I'm proud of you and I love you always!
+          </p>
+          <p class="capsule-message" style="font-weight: 700;">
+            Happy Birthday (again)! See you next year! 🎂✨
+          </p>
+        </div>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 14px; opacity: 0.8;">
+        💡 Tip: Bookmark this page and come back next year!
+      </p>
+
+      <button class="btn" id="btn-screen11">
+        Almost There →
+      </button>
+    </div>
+
+    <!-- ============================================
+         SCREEN 12: BIG REVEAL
+         ============================================ -->
+    <div class="screen" id="screen12">
+      <div class="emoji-large" style="animation: heartbeat 1.5s ease-in-out infinite;">💖</div>
+      <h1 class="gradient-text">Here's The Truth, Jassi...</h1>
+      <p class="subtext" style="font-size: 18px; line-height: 1.8;">
+        You're not just my sister – you're my built-in best friend, my partner in crime, 
+        my reality check, and my biggest cheerleader all rolled into one amazing person.
+      </p>
+      <p class="subtext" style="font-size: 17px; margin-top: 20px;">
+        We've had our share of fights, our moments of driving each other crazy, and 
+        probably a few times we've said "I'm never talking to you again!" (yeah, that lasted long 😂)
+      </p>
+      <p class="subtext" style="font-size: 17px; margin-top: 20px;">
+        But through it all, you've been there. And I want you to know that I'm so 
+        incredibly grateful to have you as my sister.
+      </p>
+      <div class="emoji-large" style="margin: 30px 0; animation: rotate 3s linear infinite;">🎁</div>
+      <h2 style="font-size: 28px; color: var(--accent); font-weight: 700;">You deserve the world, Jassi!</h2>
+      
+      <button class="btn" id="btn-screen12">
+        Grand Finale →
+      </button>
+    </div>
+
+    <!-- ============================================
+         SCREEN 13: FINAL MESSAGE
+         ============================================ -->
+    <div class="screen" id="screen13">
+      <h1 class="gradient-text" style="font-size: clamp(2.5rem, 7vw, 4rem);">HAPPY BIRTHDAY JASSI! 👑</h1>
+      
+      <div class="emoji-large" style="margin: 20px 0; font-size: 60px;">🎂🎉🎈🎊✨</div>
+      
+      <p style="font-size: 20px; font-weight: 600; line-height: 1.8; color: white; margin: 20px 0;">
+        May this year bring you:
+      </p>
+      
+      <p style="font-size: 18px; margin-top: 15px; color: white; line-height: 2;">
+        ✨ Success in everything you do<br>
+        💪 Strength to overcome any challenge<br>
+        😊 Endless reasons to smile<br>
+        🌟 Dreams that come true<br>
+        💕 Love from everyone around you<br>
+        🎯 Achievement of all your goals<br>
+        🌈 Beautiful moments every single day
+      </p>
+      
+      <p style="font-size: 20px; margin-top: 30px; font-weight: 700; color: white;">
+        Tum hamesha muskurati raho, hamesha khush raho, aur hamesha yaad rakhna – 
+        you have a sibling who loves you more than words can say! ❤️
+      </p>
+      
+      <div style="margin-top: 40px;">
+        <p style="font-size: 18px; opacity: 0.9; color: white;">
+          Keep shining bright like the diamond you are! 💎
+        </p>
+        <p style="font-size: 22px; font-weight: 700; margin-top: 15px; color: var(--accent);">
+          Love you always and forever! 🥰
+        </p>
+      </div>
+
+      <!-- Sparkles -->
+      <div class="sparkle" style="top: 10%; left: 10%; position: absolute;">✨</div>
+      <div class="sparkle" style="top: 15%; right: 15%; position: absolute; animation-delay: 0.5s;">⭐</div>
+      <div class="sparkle" style="bottom: 15%; left: 20%; position: absolute; animation-delay: 1s;">💫</div>
+      <div class="sparkle" style="bottom: 20%; right: 20%; position: absolute; animation-delay: 1.5s;">✨</div>
+      
+      <button class="btn" id="replayBtn" style="margin-top: 40px;">
+        🎉 Celebrate Again! 🎉
+      </button>
+      
+      <p style="margin-top: 20px; font-size: 14px; opacity: 0.7;">
+        Made with ❤️ by your awesome sibling
+      </p>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+    
+    // ============================================
+    // CONFIGURATION
+    // ============================================
+    const CONFIG = {
+      SPARKLE_EMOJIS: ['✨', '💖', '🌸', '💕', '⭐', '💜', '🎀', '💫', '🌟', '💝'],
+      PARTICLE_EMOJIS: ['💖', '✨', '🌸', '💕', '⭐'],
+      COMPLIMENTS: [
+        "Your smile could light up the darkest room! 🌟",
+        "You have a heart of pure gold! 💛",
+        "Your kindness inspires everyone around you! 🌸",
+        "You're stronger than you think! 💪",
+        "Your laugh is absolutely contagious! 😂",
+        "You make the world a better place! 🌍",
+        "Your positivity is your superpower! ⚡",
+        "You're beautiful inside and out! ✨",
+        "You have incredible potential! 🚀",
+        "Your creativity knows no bounds! 🎨",
+        "You're one of a kind – and that's amazing! 🦋",
+        "You deserve all the happiness in the world! 🌈",
+        "Your determination is inspiring! 🎯",
+        "You're braver than you believe! 🦁",
+        "Your energy lights up every room! 💫"
+      ],
+      TRIVIA: [
+        {
+          question: "What's the most important quality in a sister?",
+          answers: [
+            "Being there when you need them most",
+            "Sharing their snacks",
+            "Letting you win arguments",
+            "All of the above!"
+          ],
+          correct: 3
+        },
+        {
+          question: "How do siblings solve arguments?",
+          answers: [
+            "Silent treatment for 10 minutes",
+            "Food peace offerings",
+            "Pretending nothing happened",
+            "All of the above!"
+          ],
+          correct: 3
+        },
+        {
+          question: "What makes Jassi special?",
+          answers: [
+            "Her amazing personality",
+            "Her kindness and strength",
+            "Being the best sister ever",
+            "Literally everything!"
+          ],
+          correct: 3
+        },
+        {
+          question: "Best thing about having a sister?",
+          answers: [
+            "Built-in best friend",
+            "Someone who gets you",
+            "Shared memories and inside jokes",
+            "All of the above!"
+          ],
+          correct: 3
+        },
+        {
+          question: "What should Jassi do this year?",
+          answers: [
+            "Chase all her dreams",
+            "Make amazing memories",
+            "Be unapologetically herself",
+            "All of the above!"
+          ],
+          correct: 3
+        }
+      ]
+    };
+    
+    // ============================================
+    // STATE MANAGEMENT
+    // ============================================
+    const state = {
+      currentScreen: 0,
+      totalScreens: 13,
+      triviaQuestion: 0,
+      triviaScore: 0,
+      giftsOpened: 0,
+      complimentCount: 0
+    };
+    
+    // ============================================
+    // UTILITY FUNCTIONS
+    // ============================================
+    const $ = (id) => document.getElementById(id);
+    const $$ = (selector) => document.querySelectorAll(selector);
+    
+    const random = (min, max) => Math.random() * (max - min) + min;
+    const randomItem = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    
+    const vibrate = (pattern) => {
+      if ('vibrate' in navigator) {
+        navigator.vibrate(pattern);
+      }
+    };
+    
+    // ============================================
+    // CONFETTI SYSTEM
+    // ============================================
+    class ConfettiSystem {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.particles = [];
+        this.animationId = null;
+        this.resizeCanvas();
+        window.addEventListener('resize', () => this.resizeCanvas());
+      }
+      
+      resizeCanvas() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+      
+      createParticle() {
+        const colors = ['#667eea', '#764ba2', '#f093fb', '#f5576c', '#4ecdc4'];
+        return {
+          x: Math.random() * this.canvas.width,
+          y: -10,
+          vx: (Math.random() - 0.5) * 2,
+          vy: Math.random() * 3 + 2,
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 10,
+          color: randomItem(colors),
+          size: Math.random() * 8 + 4,
+          gravity: 0.1
+        };
+      }
+      
+      start(count = 100) {
+        for (let i = 0; i < count; i++) {
+          this.particles.push(this.createParticle());
+        }
+        this.animate();
+        setTimeout(() => this.stop(), 5000);
+      }
+      
+      animate() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        
+        this.particles.forEach((p, index) => {
+          p.vy += p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.rotationSpeed;
+          
+          this.ctx.save();
+          this.ctx.translate(p.x, p.y);
+          this.ctx.rotate((p.rotation * Math.PI) / 180);
+          this.ctx.fillStyle = p.color;
+          this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          this.ctx.restore();
+          
+          if (p.y > this.canvas.height) {
+            this.particles.splice(index, 1);
+          }
+        });
+        
+        if (this.particles.length > 0) {
+          this.animationId = requestAnimationFrame(() => this.animate());
+        }
+      }
+      
+      stop() {
+        if (this.animationId) {
+          cancelAnimationFrame(this.animationId);
+        }
+        this.particles = [];
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      }
+    }
+    
+    // ============================================
+    // SPARKLE SYSTEM
+    // ============================================
+    function createSparkles(count, centerX = null, centerY = null) {
+      for (let i = 0; i < count; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.textContent = randomItem(CONFIG.SPARKLE_EMOJIS);
+        
+        const startX = centerX !== null ? centerX : random(0, window.innerWidth);
+        const startY = centerY !== null ? centerY : random(0, window.innerHeight);
+        
+        sparkle.style.left = startX + 'px';
+        sparkle.style.top = startY + 'px';
+        sparkle.style.setProperty('--tx', `${random(-100, 100)}px`);
+        sparkle.style.setProperty('--ty', `${random(-200, 0)}px`);
+        sparkle.style.setProperty('--rotation', `${random(0, 360)}deg`);
+        
+        document.body.appendChild(sparkle);
+        
+        setTimeout(() => sparkle.remove(), 3000);
+      }
+    }
+    
+    // ============================================
+    // PARTICLE BACKGROUND
+    // ============================================
+    function initializeParticles() {
+      const container = $('particleContainer');
+      if (!container) return;
+      
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'background-particle';
+        particle.textContent = randomItem(CONFIG.PARTICLE_EMOJIS);
+        particle.style.left = `${random(0, 100)}%`;
+        particle.style.fontSize = `${random(15, 25)}px`;
+        particle.style.animationDuration = `${random(15, 25)}s`;
+        particle.style.animationDelay = `${random(0, 5)}s`;
+        container.appendChild(particle);
+      }
+    }
+    
+    // ============================================
+    // SCREEN NAVIGATION
+    // ============================================
+    function goToScreen(screenId) {
+      const screens = $$('.screen');
+      screens.forEach(screen => screen.classList.remove('active'));
+      
+      setTimeout(() => {
+        const targetScreen = $(screenId);
+        if (targetScreen) {
+          targetScreen.classList.add('active');
+          state.currentScreen++;
+          updateProgress();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          createSparkles(10);
+          confettiSystem.start(30);
+          vibrate(50);
+        }
+      }, 300);
+    }
+    
+    function updateProgress() {
+      const progress = (state.currentScreen / state.totalScreens) * 100;
+      $('progressIndicator').style.width = `${progress}%`;
+    }
+    
+    // ============================================
+    // AUTHENTICATION
+    // ============================================
+    function startAuth() {
+      const scanBox = $('scanBox');
+      const scanStatus = $('scanStatus');
+      const authBtn = $('authBtn');
+      
+      authBtn.style.display = 'none';
+      scanBox.classList.add('scanning');
+      scanStatus.textContent = 'Scanning...';
+      
+      setTimeout(() => {
+        scanStatus.textContent = 'Analyzing biometric data...';
+        vibrate(30);
+      }, 1000);
+      
+      setTimeout(() => {
+        scanStatus.textContent = 'Checking sister credentials...';
+        vibrate(30);
+      }, 2000);
+      
+      setTimeout(() => {
+        scanStatus.textContent = 'Cross-referencing awesomeness levels...';
+        vibrate(30);
+      }, 3000);
+      
+      setTimeout(() => {
+        scanStatus.textContent = 'MATCH FOUND: Best Sister Ever! ✓';
+        scanStatus.style.color = '#f093fb';
+        vibrate(30);
+      }, 4000);
+      
+      setTimeout(() => {
+        scanStatus.textContent = 'ACCESS GRANTED 🎉';
+        createSparkles(30);
+        confettiSystem.start(50);
+        vibrate([50, 30, 50, 30, 50]);
+        
+        setTimeout(() => {
+          goToScreen('screen1');
+        }, 1000);
+      }, 5000);
+    }
+    
+    // ============================================
+    // COUNTDOWN
+    // ============================================
+    function startCountdown() {
+      let count = 3;
+      const countdownEl = $('countdown');
+      
+      const interval = setInterval(() => {
+        count--;
+        if (count > 0) {
+          countdownEl.textContent = count;
+          countdownEl.style.animation = 'none';
+          setTimeout(() => {
+            countdownEl.style.animation = 'pulse 1s ease-in-out';
+          }, 10);
+        } else {
+          countdownEl.textContent = '🎉';
+          countdownEl.style.fontSize = 'clamp(6rem, 25vw, 12rem)';
+          clearInterval(interval);
+          confettiSystem.start(100);
+          vibrate([100, 50, 100]);
+          setTimeout(() => {
+            goToScreen('screen3');
+          }, 1500);
+        }
+      }, 1000);
+    }
+    
+    // ============================================
+    // TRIVIA GAME
+    // ============================================
+    function loadTriviaQuestion() {
+      if (state.triviaQuestion >= CONFIG.TRIVIA.length) return;
+      
+      const question = CONFIG.TRIVIA[state.triviaQuestion];
+      $('triviaQuestion').textContent = question.question;
+      
+      const answersContainer = $('triviaAnswers');
+      answersContainer.innerHTML = '';
+      
+      question.answers.forEach((answer, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'answer-btn';
+        btn.textContent = answer;
+        btn.onclick = () => selectAnswer(index, question.correct);
+        answersContainer.appendChild(btn);
+      });
+      
+      $('triviaNextBtn').style.display = 'none';
+      $('triviaFinishBtn').style.display = 'none';
+    }
+    
+    function selectAnswer(selected, correct) {
+      const buttons = $$('.answer-btn');
+      
+      buttons.forEach((btn, index) => {
+        btn.disabled = true;
+        btn.style.cursor = 'not-allowed';
+        
+        if (index === correct) {
+          btn.classList.add('correct');
+        } else if (index === selected && selected !== correct) {
+          btn.classList.add('wrong');
+        }
+      });
+      
+      if (selected === correct) {
+        state.triviaScore++;
+        $('triviaScore').textContent = state.triviaScore;
+        confettiSystem.start(40);
+        createSparkles(20);
+        vibrate([50, 30, 50]);
+      }
+      
+      state.triviaQuestion++;
+      $('triviaTotal').textContent = CONFIG.TRIVIA.length;
+      
+      if (state.triviaQuestion < CONFIG.TRIVIA.length) {
+        $('triviaNextBtn').style.display = 'inline-block';
+      } else {
+        $('triviaFinishBtn').style.display = 'inline-block';
+      }
+    }
+    
+    function nextTriviaQuestion() {
+      loadTriviaQuestion();
+    }
+    
+    // ============================================
+    // GIFT BOXES
+    // ============================================
+    function openGift(element, giftIndex) {
+      if (element.classList.contains('opened')) return;
+      
+      element.classList.add('opened');
+      state.giftsOpened++;
+      $('giftsOpened').textContent = state.giftsOpened;
+      
+      confettiSystem.start(30);
+      createSparkles(15);
+      vibrate(50);
+      
+      if (state.giftsOpened === 6) {
+        $('giftsCompleteBtn').style.display = 'inline-block';
+        setTimeout(() => {
+          confettiSystem.start(60);
+          createSparkles(30);
+        }, 500);
+      }
+    }
+    
+    // ============================================
+    // REVEAL CARD (NEW)
+    // ============================================
+    function initRevealCard() {
+      const revealCard = $('revealCard');
+      const revealOverlay = $('revealOverlay');
+      
+      if (!revealCard || !revealOverlay) return;
+      
+      revealOverlay.addEventListener('click', function() {
+        this.classList.add('hidden');
+        revealCard.classList.add('revealed');
+        confettiSystem.start(50);
+        createSparkles(30);
+        vibrate([100, 50, 100]);
+      });
+    }
+    
+    // ============================================
+    // ACCORDION CARDS (NEW)
+    // ============================================
+    function toggleAccordion(element) {
+      const wasActive = element.classList.contains('active');
+      
+      // Close all accordions
+      $$('.accordion-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      
+      // Open clicked accordion if it wasn't already open
+      if (!wasActive) {
+        element.classList.add('active');
+        createSparkles(10);
+        vibrate(30);
+      }
+    }
+    
+    // ============================================
+    // COMPLIMENT GENERATOR
+    // ============================================
+    function generateCompliment() {
+      const complimentEl = $('complimentText');
+      const randomCompliment = randomItem(CONFIG.COMPLIMENTS);
+      
+      complimentEl.style.animation = 'none';
+      setTimeout(() => {
+        complimentEl.textContent = randomCompliment;
+        complimentEl.style.animation = 'complimentFade 0.5s ease-out';
+      }, 10);
+      
+      state.complimentCount++;
+      $('complimentCount').textContent = state.complimentCount;
+      
+      confettiSystem.start(20);
+      createSparkles(10);
+      vibrate(30);
+    }
+    
+    // ============================================
+    // REPLAY
+    // ============================================
+    function replayExperience() {
+      state.currentScreen = 0;
+      state.triviaQuestion = 0;
+      state.triviaScore = 0;
+      state.giftsOpened = 0;
+      state.complimentCount = 0;
+      
+      $('giftsOpened').textContent = '0';
+      $('complimentCount').textContent = '0';
+      $('triviaScore').textContent = '0';
+      
+      $$('.accordion-item').forEach(item => item.classList.remove('active'));
+      $$('.gift-box').forEach(gift => gift.classList.remove('opened'));
+      
+      // Reset reveal card
+      const revealCard = $('revealCard');
+      const revealOverlay = $('revealOverlay');
+      if (revealCard && revealOverlay) {
+        revealCard.classList.remove('revealed');
+        revealOverlay.classList.remove('hidden');
+      }
+      
+      createSparkles(30);
+      confettiSystem.start(50);
+      goToScreen('authScreen');
+      updateProgress();
+    }
+    
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    let confettiSystem;
+    
+    window.addEventListener('load', function() {
+      confettiSystem = new ConfettiSystem($('confettiCanvas'));
+      initializeParticles();
+      initRevealCard();
+      
+      createSparkles(20);
+      updateProgress();
+      
+      // Event listeners
+      $('authBtn').addEventListener('click', startAuth);
+      $('btn-screen1').addEventListener('click', () => goToScreen('screen2'));
+      $('btn-screen3').addEventListener('click', () => goToScreen('screen4'));
+      $('btn-screen4').addEventListener('click', () => {
+        goToScreen('screen5');
+        setTimeout(loadTriviaQuestion, 500);
+      });
+      $('triviaNextBtn').addEventListener('click', nextTriviaQuestion);
+      $('triviaFinishBtn').addEventListener('click', () => goToScreen('screen6'));
+      $('btn-screen6').addEventListener('click', () => goToScreen('screen7'));
+      $('giftsCompleteBtn').addEventListener('click', () => goToScreen('screen8'));
+      $('btn-screen8').addEventListener('click', () => goToScreen('screen9'));
+      $('btn-screen9').addEventListener('click', () => goToScreen('screen10'));
+      $('generateBtn').addEventListener('click', generateCompliment);
+      $('btn-screen10').addEventListener('click', () => goToScreen('screen11'));
+      $('btn-screen11').addEventListener('click', () => goToScreen('screen12'));
+      $('btn-screen12').addEventListener('click', () => {
+        goToScreen('screen13');
+        confettiSystem.start(200);
+        for (let i = 0; i < 60; i++) {
+          setTimeout(() => createSparkles(3), i * 50);
+        }
+      });
+      $('replayBtn').addEventListener('click', replayExperience);
+      
+      // Screen 2 countdown trigger
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.target.classList.contains('active') && mutation.target.id === 'screen2') {
+            setTimeout(startCountdown, 500);
+          }
+        });
+      });
+      
+      $$('.screen').forEach(screen => {
+        observer.observe(screen, { attributes: true, attributeFilter: ['class'] });
+      });
+    });
+    
+    console.log('%c🎉 Happy Birthday Jassi! 🎉', 'font-size: 20px; color: #f093fb; font-weight: bold;');
+    console.log('%cMade with love just for you 💖', 'font-size: 14px; color: #764ba2;');
+  </script>
+</body>
+</html>
